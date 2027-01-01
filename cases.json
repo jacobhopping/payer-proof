@@ -1,4 +1,5 @@
 {
+  "version": "pp-sample-v3",
   "synthetic": true,
   "issue": 1800000000,
   "expected_payment": {
@@ -11,12 +12,11 @@
     "accepted": {
       "scheme": "exact",
       "network": "eip155:8453",
-      "amount": "2500000",
+      "amount": "1000",
       "asset": "0x3333333333333333333333333333333333333333",
       "payTo": "0x2222222222222222222222222222222222222222",
-      "maxTimeoutSeconds": 190,
+      "maxTimeoutSeconds": 60,
       "extra": {
-        "assetTransferMethod": "eip3009",
         "name": "USD Coin",
         "version": "2"
       }
@@ -26,13 +26,48 @@
       "authorization": {
         "from": "0x1111111111111111111111111111111111111111",
         "to": "0x2222222222222222222222222222222222222222",
-        "value": "2500000",
-        "validAfter": "1799999990",
-        "validBefore": "1800000180",
+        "value": "1000",
+        "validAfter": "1799999995",
+        "validBefore": "1800000055",
         "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
       }
     }
   },
+  "challenge": {
+    "x402Version": 2,
+    "resource": {
+      "url": "https://api.example.com/download",
+      "description": "Synthetic empty-body download request",
+      "mimeType": "application/json"
+    },
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "amount": "1000",
+        "asset": "0x3333333333333333333333333333333333333333",
+        "payTo": "0x2222222222222222222222222222222222222222",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        }
+      }
+    ]
+  },
+  "challenge_source": "Shape based on Claude's unpaid observation of FABA url-check on 2027-01-01 23:02 UTC; asset and payee remain synthetic.",
+  "purchase": {
+    "order_id": "sample-order-1",
+    "resource_url": "https://api.example.com/download"
+  },
+  "signing_domain": {
+    "name": "USD Coin",
+    "version": "2",
+    "chainId": 8453,
+    "verifyingContract": "0x3333333333333333333333333333333333333333"
+  },
+  "local_max_timeout_seconds": 60,
+  "default_policy": "faba-replay",
   "max_header_bytes": 4096,
   "cases": [
     {
@@ -46,20 +81,31 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         }
       ],
       "expected": {
         "status": "FINALIZED",
-        "credited": 2500000,
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
         "submissions": 1
       }
     },
@@ -74,11 +120,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAxIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDEiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAxIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDEiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -90,6 +142,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -98,7 +156,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAxIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDEiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAxIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDEiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -106,10 +164,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -126,11 +195,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -142,6 +217,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -150,7 +231,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NCIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -158,10 +239,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -178,11 +270,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -194,6 +292,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -202,7 +306,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -210,10 +314,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -230,11 +345,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMjUwMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MTkwLCJleHRyYSI6eyJhc3NldFRyYW5zZmVyTWV0aG9kIjoiZWlwMzAwOSIsIm5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LCJwYXlsb2FkIjp7InNpZ25hdHVyZSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsImF1dGhvcml6YXRpb24iOnsiZnJvbSI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwidmFsdWUiOiIyNTAwMDAwIiwidmFsaWRBZnRlciI6IjE3OTk5OTk5OTAiLCJ2YWxpZEJlZm9yZSI6IjE4MDAwMDAxODAiLCJub25jZSI6IjB4YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9fX0="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LCJwYXlsb2FkIjp7InNpZ25hdHVyZSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsImF1dGhvcml6YXRpb24iOnsiZnJvbSI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwidmFsdWUiOiIxMDAwIiwidmFsaWRBZnRlciI6IjE3OTk5OTk5OTUiLCJ2YWxpZEJlZm9yZSI6IjE4MDAwMDAwNTUiLCJub25jZSI6IjB4YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9fX0="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -246,6 +367,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -254,7 +381,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMjUwMDAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MTkwLCJleHRyYSI6eyJhc3NldFRyYW5zZmVyTWV0aG9kIjoiZWlwMzAwOSIsIm5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LCJwYXlsb2FkIjp7InNpZ25hdHVyZSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsImF1dGhvcml6YXRpb24iOnsiZnJvbSI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwidmFsdWUiOiIyNTAwMDAwIiwidmFsaWRBZnRlciI6IjE3OTk5OTk5OTAiLCJ2YWxpZEJlZm9yZSI6IjE4MDAwMDAxODAiLCJub25jZSI6IjB4YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9fX0="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMyIiwiYW1vdW50IjoiMTAwMCIsImFzc2V0IjoiMHgzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0QgQ29pbiIsInZlcnNpb24iOiIyIn19LCJwYXlsb2FkIjp7InNpZ25hdHVyZSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCIsImF1dGhvcml6YXRpb24iOnsiZnJvbSI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInRvIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwidmFsdWUiOiIxMDAwIiwidmFsaWRBZnRlciI6IjE3OTk5OTk5OTUiLCJ2YWxpZEJlZm9yZSI6IjE4MDAwMDAwNTUiLCJub25jZSI6IjB4YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9fX0="
             },
             "body_hex": ""
           },
@@ -262,10 +389,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -282,11 +420,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -298,6 +442,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -306,7 +456,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19fQ=="
             },
             "body_hex": ""
           },
@@ -314,10 +464,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -330,15 +491,21 @@
       "steps": [
         {
           "op": "pay",
-          "now": 1800000180,
+          "now": 1800000055,
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -350,15 +517,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
           "op": "pay",
-          "now": 1800000180,
+          "now": 1800000055,
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -366,10 +539,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -382,15 +566,21 @@
       "steps": [
         {
           "op": "pay",
-          "now": 1799999990,
+          "now": 1799999995,
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -402,15 +592,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
           "op": "pay",
-          "now": 1799999990,
+          "now": 1799999995,
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -418,10 +614,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -438,11 +645,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": "00"
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -454,6 +667,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -462,7 +681,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": "00"
           },
@@ -470,10 +689,21 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         }
       ],
       "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
@@ -490,11 +720,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -506,6 +742,12 @@
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
           }
         },
         {
@@ -514,11 +756,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg"
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REJECTED",
             "credited": 0,
             "submissions": 0
@@ -529,11 +777,16 @@
         "status": "REJECTED",
         "credited": 0,
         "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
       }
     },
     {
       "id": "S11",
-      "name": "Lost reply: no resend after restart",
+      "name": "Lost reply: safe recovery after restart",
       "response": "lost",
       "steps": [
         {
@@ -542,11 +795,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -559,11 +818,23 @@
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
           }
         },
         {
           "op": "restart",
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -575,11 +846,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
+          "submission": "replay",
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -587,15 +864,21 @@
         },
         {
           "op": "pay",
-          "now": 1800000181,
+          "now": 1800000061,
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
+          "submission": "replay",
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 3
+          },
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -603,6 +886,11 @@
         }
       ],
       "expected": {
+        "status": "PENDING",
+        "credited": 0,
+        "submissions": 3
+      },
+      "strict_expected": {
         "status": "PENDING",
         "credited": 0,
         "submissions": 1
@@ -619,11 +907,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -636,7 +930,7 @@
             "asset": "0x3333333333333333333333333333333333333333",
             "from": "0x1111111111111111111111111111111111111111",
             "to": "0x2222222222222222222222222222222222222222",
-            "amount": "2500000",
+            "amount": "1000",
             "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "success": true,
@@ -644,6 +938,12 @@
             "state": "pending"
           },
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -655,6 +955,12 @@
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
           }
         },
         {
@@ -664,7 +970,7 @@
             "asset": "0x3333333333333333333333333333333333333333",
             "from": "0x1111111111111111111111111111111111111111",
             "to": "0x2222222222222222222222222222222222222222",
-            "amount": "2500000",
+            "amount": "1000",
             "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "success": true,
@@ -673,7 +979,13 @@
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -683,20 +995,31 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         }
       ],
       "expected": {
         "status": "FINALIZED",
-        "credited": 2500000,
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
         "submissions": 1
       }
     },
@@ -711,13 +1034,19 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -727,13 +1056,19 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -744,7 +1079,7 @@
             "asset": "0x3333333333333333333333333333333333333333",
             "from": "0x1111111111111111111111111111111111111111",
             "to": "0x2222222222222222222222222222222222222222",
-            "amount": "2500000",
+            "amount": "1000",
             "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "success": true,
@@ -753,7 +1088,13 @@
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -761,7 +1102,13 @@
           "op": "restart",
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -771,13 +1118,19 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         },
@@ -788,7 +1141,7 @@
             "asset": "0x3333333333333333333333333333333333333333",
             "from": "0x1111111111111111111111111111111111111111",
             "to": "0x2222222222222222222222222222222222222222",
-            "amount": "2500000",
+            "amount": "1000",
             "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "success": true,
@@ -797,14 +1150,25 @@
           },
           "expected": {
             "status": "FINALIZED",
-            "credited": 2500000,
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
             "submissions": 1
           }
         }
       ],
       "expected": {
         "status": "FINALIZED",
-        "credited": 2500000,
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
         "submissions": 1
       }
     },
@@ -819,11 +1183,17 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
           "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
             "status": "PENDING",
             "credited": 0,
             "submissions": 1
@@ -836,7 +1206,7 @@
             "asset": "0x3333333333333333333333333333333333333333",
             "from": "0x1111111111111111111111111111111111111111",
             "to": "0x4444444444444444444444444444444444444444",
-            "amount": "2500000",
+            "amount": "1000",
             "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "transaction": "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
             "success": true,
@@ -844,6 +1214,12 @@
             "state": "finalized"
           },
           "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
             "status": "REVIEW",
             "credited": 0,
             "submissions": 1
@@ -855,6 +1231,12 @@
             "status": "REVIEW",
             "credited": 0,
             "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
           }
         },
         {
@@ -863,7 +1245,7 @@
           "request": {
             "method": "POST",
             "headers": {
-              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIyNTAwMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjoxOTAsImV4dHJhIjp7ImFzc2V0VHJhbnNmZXJNZXRob2QiOiJlaXAzMDA5IiwibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjI1MDAwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5MCIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
             },
             "body_hex": ""
           },
@@ -871,10 +1253,2358 @@
             "status": "REVIEW",
             "credited": 0,
             "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
           }
         }
       ],
       "expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S15",
+      "name": "Wrong-amount receipt, then matching receipt, stays in review",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "101",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S16",
+      "name": "Wrong-order receipt, then matching receipt, stays in review",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "transaction": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S17",
+      "name": "Lost reply: only one signature for the same order",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": null,
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "submission": "replay",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000002,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000061,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000062,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 2
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S18",
+      "name": "Identical-bytes replay after lost reply",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000005,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "submission": "replay",
+          "response": "final",
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000006,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 2
+      },
+      "strict_pending_steps": [
+        3,
+        4
+      ],
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S19",
+      "name": "HTTP 202 recovered by replaying the same signed payment",
+      "response": "202",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000005,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "submission": "replay",
+          "response": "final",
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 2
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 2
+      },
+      "strict_pending_steps": [
+        3,
+        4
+      ],
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S20",
+      "name": "Shorter seller window limits a new authorization",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 30,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S21",
+      "name": "Large seller window is limited by the local 60-second cap",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 3600,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S22",
+      "name": "Signed payment at the seller's limit",
+      "response": "final",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA2MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      },
+      "expected_payment": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1000",
+            "validAfter": "1799999995",
+            "validBefore": "1800000060",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "challenge": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ]
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S23",
+      "name": "Signed payment exceeds the seller's limit",
+      "response": "final",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjozMCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDAzMSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "expected_payment": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 30,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1000",
+            "validAfter": "1799999995",
+            "validBefore": "1800000031",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "challenge": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 30,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ]
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S24",
+      "name": "Signed payment exceeds the local cap despite a larger seller limit",
+      "response": "final",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjozNjAwLCJleHRyYSI6eyJuYW1lIjoiVVNEIENvaW4iLCJ2ZXJzaW9uIjoiMiJ9fSwicGF5bG9hZCI6eyJzaWduYXR1cmUiOiIweDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAiLCJhdXRob3JpemF0aW9uIjp7ImZyb20iOiIweDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCJ0byI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsInZhbHVlIjoiMTAwMCIsInZhbGlkQWZ0ZXIiOiIxNzk5OTk5OTk1IiwidmFsaWRCZWZvcmUiOiIxODAwMDAwMTkwIiwibm9uY2UiOiIweGFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifX19"
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "expected_payment": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 3600,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1000",
+            "validAfter": "1799999995",
+            "validBefore": "1800000190",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "challenge": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 3600,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ]
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S25",
+      "name": "Signed payment of the former 180-second duration",
+      "response": "final",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDE4MCIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "expected_payment": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepted": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x3333333333333333333333333333333333333333",
+          "payTo": "0x2222222222222222222222222222222222222222",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        "payload": {
+          "signature": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "authorization": {
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "value": "1000",
+            "validAfter": "1799999995",
+            "validBefore": "1800000180",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "challenge": {
+        "x402Version": 2,
+        "resource": {
+          "url": "https://api.example.com/download",
+          "description": "Synthetic empty-body download request",
+          "mimeType": "application/json"
+        },
+        "accepts": [
+          {
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "1000",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "payTo": "0x2222222222222222222222222222222222222222",
+            "maxTimeoutSeconds": 60,
+            "extra": {
+              "name": "USD Coin",
+              "version": "2"
+            }
+          }
+        ]
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S26",
+      "name": "Wrong signing domain name is rejected before signing",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "Other Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S27",
+      "name": "Wrong signing domain version is rejected before signing",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "1"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S28",
+      "name": "Wrong signing domain contract is rejected before signing",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x4444444444444444444444444444444444444444",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S29",
+      "name": "Wrong signing domain chain is rejected before signing",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:84532",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S30",
+      "name": "Invalid seller timeout is rejected before signing",
+      "response": "final",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 0,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REJECTED",
+            "credited": 0,
+            "submissions": 0
+          }
+        }
+      ],
+      "expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      },
+      "strict_expected": {
+        "status": "REJECTED",
+        "credited": 0,
+        "submissions": 0
+      }
+    },
+    {
+      "id": "S31",
+      "name": "Saved payment is not reused for a different purchase at the same price",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/other-download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "purchase": {
+            "order_id": "sample-order-2",
+            "resource_url": "https://api.example.com/other-download"
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "purchase": {
+            "order_id": "sample-order-2",
+            "resource_url": "https://api.example.com/download"
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vb3RoZXItZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "FINALIZED",
+            "credited": 1000,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "FINALIZED",
+        "credited": 1000,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S32",
+      "name": "Restoring a saved payment into a different purchase goes to review",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "purchase": {
+            "order_id": "sample-order-2",
+            "resource_url": "https://api.example.com/other-download"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "buy",
+          "now": 1800000000,
+          "challenge": {
+            "x402Version": 2,
+            "resource": {
+              "url": "https://api.example.com/download",
+              "description": "Synthetic empty-body download request",
+              "mimeType": "application/json"
+            },
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "amount": "1000",
+                "asset": "0x3333333333333333333333333333333333333333",
+                "payTo": "0x2222222222222222222222222222222222222222",
+                "maxTimeoutSeconds": 60,
+                "extra": {
+                  "name": "USD Coin",
+                  "version": "2"
+                }
+              }
+            ]
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "purchase": {
+            "order_id": "sample-order-1",
+            "resource_url": "https://api.example.com/download"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      },
+      "strict_expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S33",
+      "name": "Changed bytes are not accepted as a replay",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fSA="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": "00"
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000005,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "submission": "replay",
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 2
+          },
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "PENDING",
+        "credited": 0,
+        "submissions": 2
+      },
+      "strict_expected": {
+        "status": "PENDING",
+        "credited": 0,
+        "submissions": 1
+      }
+    },
+    {
+      "id": "S34",
+      "name": "Restoring an unbound legacy payment record goes to review",
+      "response": "lost",
+      "steps": [
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "initial",
+          "strict_expected": {
+            "status": "PENDING",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "restart",
+          "remove_binding": true,
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "pay",
+          "now": 1800000000,
+          "request": {
+            "method": "POST",
+            "headers": {
+              "PAYMENT-SIGNATURE": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vZG93bmxvYWQiLCJkZXNjcmlwdGlvbiI6IlN5bnRoZXRpYyBlbXB0eS1ib2R5IGRvd25sb2FkIHJlcXVlc3QiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwIiwiYXNzZXQiOiIweDMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMiLCJwYXlUbyI6IjB4MjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMiIsIm1heFRpbWVvdXRTZWNvbmRzIjo2MCwiZXh0cmEiOnsibmFtZSI6IlVTRCBDb2luIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHgwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAiLCJ2YWxpZEFmdGVyIjoiMTc5OTk5OTk5NSIsInZhbGlkQmVmb3JlIjoiMTgwMDAwMDA1NSIsIm5vbmNlIjoiMHhhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn19fQ=="
+            },
+            "body_hex": ""
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        },
+        {
+          "op": "receipt",
+          "receipt": {
+            "network": "eip155:8453",
+            "asset": "0x3333333333333333333333333333333333333333",
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x2222222222222222222222222222222222222222",
+            "amount": "1000",
+            "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "transaction": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "success": true,
+            "canonical": true,
+            "state": "finalized"
+          },
+          "expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          },
+          "submission": "none",
+          "strict_expected": {
+            "status": "REVIEW",
+            "credited": 0,
+            "submissions": 1
+          }
+        }
+      ],
+      "expected": {
+        "status": "REVIEW",
+        "credited": 0,
+        "submissions": 1
+      },
+      "strict_expected": {
         "status": "REVIEW",
         "credited": 0,
         "submissions": 1

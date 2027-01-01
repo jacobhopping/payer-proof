@@ -2,7 +2,7 @@
 
 **Check x402 payments before they move real funds, and verify them after they do.**
 
-Payer Proof is for developers building x402 buyer clients, seller checkouts and the services between them. Try the free, MIT-licensed sample first: 14 offline tests for an x402 v2 `exact` USDC payment on Base.
+Payer Proof is for developers building x402 buyer clients, seller checkouts and the services between them. Try the free, MIT-licensed sample first: 34 offline tests for an x402 v2 `exact` USDC payment on Base.
 
 ## Custom payer test pack — $15 per pack
 
